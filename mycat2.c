@@ -2,6 +2,9 @@
 #include <fcntl.h>
 #include <unistd.h>
 
+static int copy_fd(int fd);
+
+
 int main( int argc, char *argv[]) {
     if ( argc < 2 ) {
         fprintf(stderr, "usage: %s <file>\n", argv[0]);
@@ -15,21 +18,26 @@ int main( int argc, char *argv[]) {
             status = 1;
             continue;
         }
-        char box[64];
-        ssize_t got;
-        while ( (got = read(has, box, sizeof box)) > 0) {
-            if ( write(1, box, got) == -1) {
-                perror("write");
-                close(has);
-                return 1;
-            }
-        }
-        if ( got == -1) {
-            perror("read");
-            close(has); //ticket
-            return 1;
+        if ( copy_fd(has) == -1) {
+            status = 1;
         }
         close(has);
     }
     return status;
+}
+
+static int copy_fd(int fd) {
+    char box[64];
+    ssize_t got;
+    while ( (got = read(fd, box, sizeof box)) > 0) {
+        if ( write(1, box, got) == -1) {
+            perror("write");
+            return -1;
+        }
+    }
+    if ( got == -1) {
+        perror("read");
+        return -1;
+    }
+    return 0;
 }
