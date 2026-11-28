@@ -1,5 +1,7 @@
 
 #include <stdio.h>
+#include <fcntl.h>
+#include <unistd.h>
 
 int main(int argc, char *argv[])
 {
@@ -7,7 +9,13 @@ int main(int argc, char *argv[])
 	fprintf(stderr, "usage: %s <file>\n", argv[0]);
 	return 1;
     }
-    printf("%d", argc);
-    printf("word: %s\n", argv[1]);
+    int ticket = open(argv[1], O_RDONLY);
+    if (ticket == -1) {
+	perror(argv[1]);
+	return 1;
+    }
+    printf("ticket number: %d\n", ticket);
+    close(ticket);
     return 0;
 }
+
