@@ -17,13 +17,12 @@ int main(int argc, char *argv[])
     }
     char box[64];
     ssize_t got  =  read(ticket, box, sizeof box);
-    printf("bytes read: %zd\n", got);
+    write(1,box,got);
     if ( got == -1) {
 	    perror("read");
         close(ticket);
         return 1;
     }
-    printf("ticket number: %d\n", ticket);
     close(ticket);
     return 0;
 }
