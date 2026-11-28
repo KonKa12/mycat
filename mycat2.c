@@ -15,7 +15,6 @@ int main( int argc, char *argv[]) {
     char box[64];
     ssize_t got;
     while ( (got = read(has, box, sizeof box)) > 0) {
-        write(1, box, got);
         if ( write(1, box, got) == -1) {
             perror("write");
             close(has);
