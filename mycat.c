@@ -5,7 +5,6 @@
 
 int main(int argc, char *argv[])
 {
-
     if (argc != 2) {
 	fprintf(stderr, "usage: %s <file>\n", argv[0]);
 	return 1;
@@ -16,8 +15,10 @@ int main(int argc, char *argv[])
         return 1;
     }
     char box[64];
-    ssize_t got  =  read(ticket, box, sizeof box);
-    write(1,box,got);
+    ssize_t got;
+    while (( got = read(ticket, box, sizeof box)) > 0) {
+        write(1,box,got);
+    }
     if ( got == -1) {
 	    perror("read");
         close(ticket);
