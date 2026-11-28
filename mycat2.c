@@ -6,9 +6,11 @@ static int copy_fd(int fd);
 
 
 int main( int argc, char *argv[]) {
-    if ( argc < 2 ) {
-        fprintf(stderr, "usage: %s <file>\n", argv[0]);
-        return 1;
+    if ( argc == 1) {
+        if ( copy_fd(0) == -1) {
+            return 1;
+        }
+        return 0;
     }
     int status =0;
     for (int i =1 ;i < argc;i++) {
